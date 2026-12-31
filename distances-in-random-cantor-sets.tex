@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array,graphicx,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp Fourier decay for distances in random planar Cantor sets},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rr}{\rho_\phi}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\dist}{dist}
+\title{Sharp Fourier decay for distances in random planar Cantor sets}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a random dyadic Cantor set in the plane with about $2^{dj}$ squares of side $2^{-j}$, where $0<d<2$. Let $\rho_\phi$ be the law of $\phi(x-y)$ for two independent points of its natural measure, where $\phi$ is the gauge of a convex body. We prove that the $L^p(\mathbb P)$ norm of $\widehat{\rho_\phi}(\xi)$ is at most $Cp\,|\xi|^{-d}$. Conversely, for every realization and every gauge, all power means of $|\widehat{\rho_\phi}|$ over a dilated interval $LI$ are at least a constant times $L^{-d}$. This follows from a lower bound for transforms of measures on the half-line. Almost surely $|\widehat{\rho_\phi}(\xi)|\le C|\xi|^{-d}\log|\xi|$ for large $\xi$, simultaneously over families of gauges with polynomial covering numbers. For the maximum norm and uniformly chosen children, no function of smaller order can replace the logarithm.
+\end{abstract}
+\noindent\textbf{Keywords.} Distance measure; random Cantor set; fractal percolation; Fourier decay; Gaussian approximation.
+
+\noindent\textbf{MSC 2020.} 28A80; 42B10; 60G57; 60D05.
+
+\section{Introduction}\label{s:intro}
+The distance set of a compact planar set is usually studied through a measure carried by it, the law of the distance between two points drawn from a measure on the set. How fast can the Fourier transform of such a law decay? For a measure of dimension $d$ the pairs at distance less than $1/L$ have mass about $L^{-d}$, and at frequency $L$ they are not affected by cancellation. We show that for natural random Cantor sets this is the true size of the transform, for every $0<d<2$ and for the distance attached to any convex body, up to one logarithm at exceptional frequencies; and we show that for some norms this logarithm is really there. The notation is collected in the \hyperref[app:notation]{table at the end}.
+
+\subsection{The model}\label{s:model}
+\leavevmode\phantomsection\label{par:model}Fix $0<d<2$ and integers $m_j\in\{1,2,3,4\}$, $j\ge0$. Start from the unit square $[0,1]^2$. Divide every retained square of side $2^{-j}$ (a square of \emph{level} $j$) into its four dyadic children and retain exactly $m_j$ of them. The choices at different squares are independent, and each child is retained with probability $m_j/4$; otherwise the law of the retained subset is arbitrary and may depend on the square. There are $M_j=m_0\cdots m_{j-1}$ retained squares of level $j$, and we assume that for some $H\ge1$
+\begin{equation}\label{e:counts}
+H^{-1}2^{di}\le \frac{M_{j+i}}{M_j}\le H\,2^{di}\qquad(i,j\ge0).
+\end{equation}
+This holds whenever $M_j$ is comparable to $2^{dj}$. \leavevmode\phantomsection\label{par:mu}The natural measure $\mu$ gives mass $1/M_j$ to each retained square of level $j$; more precisely it is the image on the plane of the measure on infinite paths of nested retained squares that gives this mass to each path cylinder. We write $\P$, $\E$ for the probability and expectation over the choices, and $\|W\|_p=(\E|W|^p)^{1/p}$. Figure~\ref{f:sets} shows three examples.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.92\linewidth]{fig_sets.pdf}
+\caption{Retained squares of level $7$, $6$ and $8$ for three schedules $(m_j)$, with children chosen uniformly.}\label{f:sets}
+\end{figure}
+
+\leavevmode\phantomsection\label{par:gauge}Fix $0<b\le B$. An \emph{admissible gauge} is the function $\phi(z)=\inf\{t>0:z\in tK\}$ of a compact convex set $K$ that contains the disc of radius $b$ about the origin and lies in the disc of radius $B$. We do not assume $K=-K$. Then $\phi$ is subadditive and positively homogeneous and
+\begin{equation}\label{e:gauge}
+\frac{|z|}{B}\le\phi(z)\le\frac{|z|}{b},\qquad |\phi(z)-\phi(w)|\le\frac{|z-w|}{b}.
+\end{equation}
+The Euclidean norm and the maximum norm $\phi_\infty(z)=\max(|z_1|,|z_2|)$ are examples. \leavevmode\phantomsection\label{par:rho}Let $\rr$ be the law of $\phi(x-y)$ when $x$ and $y$ are drawn independently from $\mu$, for one realization of the tree. For a finite measure $\sigma$ on the line put $\widehat\sigma(\xi)=\int e^{-2\pi\ii\xi t}\,d\sigma(t)$, so that
+\[
+\widehat{\rr}(\xi)=\iint e^{-2\pi\ii\xi\phi(x-y)}\,d\mu(x)\,d\mu(y).
+\]
+
+\subsection{Results}\label{s:results}
+\begin{theorem}[Upper bounds]\label{t:upper}
+There is $C=C(d,H,b,B)$ such that, for every admissible gauge $\phi$, every $\xi\in\R$ and every $2\le p<\infty$,
+\begin{equation}\label{e:moment}
+\|\widehat{\rr}(\xi)\|_p\le C\,p\,(1+|\xi|)^{-d}.
+\end{equation}
+\leavevmode\phantomsection\label{par:family}Let $\mathcal G$ be a family of admissible gauges, fixed before the tree is sampled, that for every $0<\epsilon<1$ has an $\epsilon$-net of at most $Q\epsilon^{-A}$ members in the metric $\dist(\phi,\psi)=\sup_{|\omega|=1}|\phi(\omega)-\psi(\omega)|$. Then almost surely there is a finite random $C_{\mathcal G}$ with
+\begin{equation}\label{e:uniform}
+|\widehat{\rr}(\xi)|\le C_{\mathcal G}\,\frac{\log(2+|\xi|)}{(1+|\xi|)^{d}}\qquad(\phi\in\mathcal G,\ \xi\in\R).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Lower bound for every realization]\label{t:lower}
+Let $I$ be a bounded open interval and $q>0$. There is $a>0$, depending on $d,H,b,B,I,q$, such that for every realization of the tree, every admissible gauge and every $L\ge1$,
+\begin{equation}\label{e:lower}
+\int_I|\widehat{\rr}(Lt)|^q\,dt\ge a\,L^{-qd}.
+\end{equation}
+\end{theorem}
+
+The interval may lie far from the origin. Together the two theorems say that the root mean square of $\widehat{\rr}$ over $LI$ has order exactly $L^{-d}$ in expectation, and never less. They give an exact integrability threshold.
+
+\begin{corollary}\label{c:threshold}
+For each admissible gauge, almost surely, for all real $\alpha$ simultaneously,
+\[
+\int_\R\frac{(1+|\xi|)^{2d-1}}{\log^\alpha(2+|\xi|)}\,|\widehat{\rr}(\xi)|^2\,d\xi<\infty\quad\Longleftrightarrow\quad\alpha>1 .
+\]
+Divergence for $\alpha\le1$ holds for every realization and every admissible gauge. In particular no bound $|\widehat{\rr}(\xi)|\le C|\xi|^{-d-\epsilon}$ with $\epsilon>0$ holds for any realization.
+\end{corollary}
+
+The averages of $\widehat{\rr}$ therefore carry no logarithm. The next theorem shows that the pointwise bound \eqref{e:uniform} must carry one in general, even for a single gauge.
+
+\begin{theorem}[The logarithm]\label{t:log}
+Suppose that every retained subset is uniformly distributed among the subsets of its size. Then for $\phi_\infty(z)=\max(|z_1|,|z_2|)$, almost surely,
+\[
+0<\limsup_{|\xi|\to\infty}\frac{|\xi|^d}{\log|\xi|}\,\bigl|\widehat{\rho_{\phi_\infty}}(\xi)\bigr|<\infty .
+\]
+Consequently the factor $p$ in \eqref{e:moment} cannot be replaced by $p^\theta$ with $\theta<1$.
+\end{theorem}
+
+For the Euclidean distance we do not know the order of the largest values; see Section~\ref{s:questions}.
+
+\subsection{Method and related work}\label{s:related}
+For the upper bound we split pairs of points according to their last common square. Below that square the two points move in independent trees, and the transform is a double sum that is centred in each tree separately. Two applications of Hoeffding's inequality, one for each tree, give a factor $\sqrt p$ each. The only analytic input is that the transform of $\phi(X-Y)$, for $X$ and $Y$ uniform in two squares, decays to second order (Lemma~\ref{l:squares}); this uses homogeneity of $\phi$ along rays and no smoothness.
+
+The lower bound has nothing random in it. It uses that $\rr$ lives on the half-line and gives $[0,h]$ mass of order $h^d$. Proposition~\ref{p:halfline} bounds from below the transform of any such measure, on every interval. For exponential sums $\sum a_je^{\ii\lambda_jt}$ whose frequencies satisfy $\lambda_0=0$ and $\lambda_j\ge j\delta$, Erd\'elyi, Khodjasteh and Viola \cite{EKV} proved lower bounds for the integral of the modulus over an arbitrary interval, by complex analysis in a half-disc. Our measures are subject to no separation condition. The proof compares the value of the analytic extension at one interior point with its boundary values through harmonic measure, so that it bounds the mean of the logarithm.
+
+For Theorem~\ref{t:log} we find two blocks of the tree whose mutual contribution to $\widehat{\rho_{\phi_\infty}}(\xi)$ is the product of two independent one-dimensional transforms. Each of them behaves, along a sparse set of $L^{\kappa}$ frequencies near $L$, like a family of independent complex Gaussians of size $L^{-d/2}$, by Yurinskii's coupling \cite{Yurinskii,Pollard}. So both are of size $\sqrt{\log L}\,L^{-d/2}$ at a common frequency. A resampling argument prevents the rest of the transform from cancelling this.
+
+Rams and Simon \cite[Section~5]{RS} showed that the distance set of a fractal percolation set of dimension greater than $1/2$ contains an interval, and Shmerkin and Suomala \cite{SSP} that it contains all sufficiently small distances. The measures $\mu$ belong to the class of spatially independent martingales of \cite{SSmem,SSC}, for which the decay of $\widehat\mu$ itself is known; passing from $\widehat\mu$ to $\widehat{\rr}$ involves the nonlinear map $(x,y)\mapsto\phi(x-y)$ and its singularity on the diagonal. Shmerkin and Suomala point out \cite[Section~13.4]{SSmem} that products $\mu\times\mu$, which are what the distance problem requires, lose spatial independence; for the present question the two one-sided centrings replace it. For any compact set in $\R^k$ of dimension greater than $k/2$, Burstein, Iosevich and Yavicoli \cite[Theorem~1.2]{BIY} construct a probability measure on its distance set with power Fourier decay, starting from a prepared pair of measures on separated pieces.
+
+Sections~\ref{s:mass} and~\ref{s:halfline} contain the lower bound, Sections~\ref{s:squares} to~\ref{s:upper} the upper bounds and the integrability threshold, and Section~\ref{s:log} the proof of Theorem~\ref{t:log}.
+
+\section{Mass near zero}\label{s:mass}
+The following holds for every realization. \leavevmode\phantomsection\label{par:ball}Write $\overline B(x,r)$ for the closed disc.
+
+\begin{lemma}\label{l:mass}
+There are $0<c_0\le C_0$, depending on $d,H,b,B$, such that for every realization and every admissible gauge
+\begin{equation}\label{e:mass}
+c_0h^d\le\rr([0,h])\quad(0<h\le1),\qquad \rr([0,h])\le C_0h^d\quad(h>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $x$ be a point of the support of $\mu$ and $0<r\le1$, and let $2^{-i-1}<r\le2^{-i}$. The square of level $i+2$ on a path representing $x$ has diameter less than $r$, so $\mu(\overline B(x,r))\ge M_{i+2}^{-1}\ge H^{-1}2^{-d(i+2)}\ge H^{-1}4^{-d}r^d$. The disc meets at most $16$ closed dyadic squares of side $2^{-i}$, so $\mu(\overline B(x,r))\le16M_i^{-1}\le16H2^{d}r^d$. By \eqref{e:gauge},
+\[
+\int\mu(\overline B(x,bh))\,d\mu(x)\le\rr([0,h])\le\int\mu(\overline B(x,Bh))\,d\mu(x).
+\]
+This gives the lower bound for $h\le\min(1,1/b)$ and the upper bound for $h\le1/B$. For the other values of $h$ use monotonicity and $\rr(\R)=1$ and adjust the constants.
+\end{proof}
+
+\section{Measures on the half-line}\label{s:halfline}
+This section bounds from below the transform of a measure on $[0,\infty)$ in terms of its mass near $0$.
+
+\begin{proposition}\label{p:halfline}
+Let $d>0$, $c_0,C_0>0$, $q>0$, and let $I$ be a bounded open interval. There is $a>0$, depending only on these data, with the following property. Let $\rho$ be a probability measure on $[0,\infty)$ with $\rho([0,h])\le C_0h^d$ for all $h>0$, and let $L>0$ satisfy $\rho([0,1/L])\ge c_0L^{-d}$. Then
+\[
+\int_I|\widehat\rho(Lt)|^q\,dt\ge a\,L^{-qd}.
+\]
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{par:tau}Let $\tau$ be $L^d$ times the image of $\rho$ under $x\mapsto Lx$. Then $\tau([0,1])\ge c_0$ and $\tau([0,R])\le C_0R^d$ for all $R>0$. The function
+\begin{equation}\label{e:F}
+F(z)=\int_{[0,\infty)}e^{-2\pi\ii zx}\,d\tau(x)
+\end{equation}
+is bounded and continuous on the closed lower half-plane and holomorphic in its interior, because $\tau$ is finite, and $F(t)=L^d\widehat\rho(Lt)$ for real $t$. Integrating by parts, for $t\in\R$ and $y>0$,
+\begin{equation}\label{e:Fup}
+|F(t-\ii y)|\le\int e^{-2\pi yx}\,d\tau(x)=\int_0^\infty2\pi y\,e^{-2\pi yR}\,\tau([0,R])\,dR\le\frac{C_0\Gamma(d+1)}{(2\pi y)^{d}},
+\end{equation}
+while $F(-\ii)=\int e^{-2\pi x}\,d\tau(x)\ge c_0e^{-2\pi}$. Neither bound involves $L$.
+
+\leavevmode\phantomsection\label{par:Omega}Let $I=(\alpha,\beta)$ and let $\Omega$ be the interior of the convex hull of $[\alpha,\beta]$ and the closed disc of radius $1/2$ about $-\ii$ (Figure~\ref{f:domain}). It contains $-\ii$ and lies in the open lower half-plane, and its boundary is the union of $[\alpha,\beta]$ and an arc $\Gamma$ made of two segments that leave $\alpha$ and $\beta$ at positive angles and of a piece of the circle. Hence $|\im z|\ge c_I\min(|z-\alpha|,|z-\beta|)$ on $\Gamma$, for some $c_I>0$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.55\linewidth]{fig_domain.pdf}
+\caption{The domain of Proposition~\ref{p:halfline}. On the dashed arc $\Gamma$ the transform is bounded above by a power of the distance to the real line. Its value at $-\ii$ is bounded below. So it cannot be small on all of $I$.}\label{f:domain}
+\end{figure}
+
+\leavevmode\phantomsection\label{par:omega}Let $\omega$ be the harmonic measure of $\Omega$ seen from $-\ii$. As $\log|F|$ is subharmonic in $\Omega$ and upper semicontinuous and bounded above on its closure,
+\begin{equation}\label{e:subh}
+\log(c_0e^{-2\pi})\le\log|F(-\ii)|\le\int_{[\alpha,\beta]}\log|F|\,d\omega+\int_{\Gamma}\log|F|\,d\omega .
+\end{equation}
+The integral over $\Gamma$ is bounded above. Indeed, \leavevmode\phantomsection\label{par:re}for $e\in\{\alpha,\beta\}$ the function $u_e(z)=\re\,(\ii(z-e))^{-1/2}$ is positive and harmonic in the lower half-plane, since there $\ii(z-e)$ has positive real part, and $u_e(z)\ge|z-e|^{-1/2}\cos(\pi/4)$. By Fatou's lemma, applied to the values of $u_e$ at $z-\ii\varepsilon$ as $\varepsilon\downarrow0$, we have $\int_{\partial\Omega}u_e\,d\omega\le u_e(-\ii)$. By \eqref{e:Fup} and the lower bound for $|\im z|$, $\log|F|\le C_1(1+u_\alpha+u_\beta)$ on $\Gamma$, with $C_1$ depending on the data only. So the last integral in \eqref{e:subh} is at most a constant, and
+\begin{equation}\label{e:logmean}
+\int_{I}\log|F(t)|\,d\omega(t)\ge-C_2
+\end{equation}
+with $C_2\ge0$ depending on the data only.
+
+By the maximum principle $\omega$ is dominated on $I$ by the harmonic measure of the whole lower half-plane from $-\ii$, whose density is $1/(\pi(1+t^2))\le1/\pi$. \leavevmode\phantomsection\label{par:w}Put $w=\omega(I)\in(0,1]$. Jensen's inequality and \eqref{e:logmean} give
+\[
+\int_I|F(t)|^q\,dt\ge\pi\int_I|F|^q\,d\omega\ge\pi w\exp\Bigl(\frac qw\int_I\log|F|\,d\omega\Bigr)\ge\pi w\,e^{-qC_2/w}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:lower}]
+By Lemma~\ref{l:mass} the measure $\rr$ satisfies the hypotheses of Proposition~\ref{p:halfline} for every $L\ge1$.
+\end{proof}
+
+The support condition cannot be dropped. The probability density $(\sin\pi x)^2/(\pi x)^2$ on $\R$ gives $[0,h]$ mass comparable to $h$ for small $h$, but its transform $\max(1-|t|,0)$ vanishes on $L\cdot(1,2)$ for every $L\ge1$. For the law of a distance the condition is automatic.
+
+\section{Two squares}\label{s:squares}
+The upper bounds rest on one oscillatory integral, for two points chosen uniformly in two squares.
+
+\leavevmode\phantomsection\label{par:a}For $u>0$ put $a(u)=\min(1,1/u)$, and $a(0)=1$. In this section and the next, $C$ denotes constants depending on $d,H,B$.
+
+\begin{lemma}\label{l:squares}
+Let $X$ and $Y$ be independent and uniform in two axis-parallel squares of sides $s\ge t>0$, in any position. For every admissible gauge and every $T\ge0$,
+\[
+\bigl|\E\,e^{-2\pi\ii T\phi(X-Y)}\bigr|\le C\,a(Ts)\,a(Tt).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{par:f}Let $f$ be the density of $X-Y$, convolved with a smooth probability density supported in a disc of radius less than $t$; the bounds below do not depend on this smoothing, which is removed at the end. The derivative of the normalized indicator of a square of side $s$ in a coordinate direction is a signed measure of total variation $2/s$. Placing derivatives on one factor or the other of the convolution we get, with norms of vectors and matrices taken as sums over components,
+\[
+\|f\|_\infty\le s^{-2},\quad \|\nabla f\|_1\le 4s^{-1},\quad \|\nabla f\|_\infty\le4s^{-2}t^{-1},\quad \|D^2f\|_1\le16(st)^{-1}.
+\]
+The support $S$ of $f$ is contained in a square of side $4s$, and splitting at $|z|=s$ gives $\int_S|z|^{-1}dz\le(2\pi+16)s$.
+
+\leavevmode\phantomsection\label{par:polar}In polar coordinates $z=r\omega$ the integral is $\int_{|\omega|=1}\int_0^\infty F_\omega(r)e^{-\ii\lambda_\omega r}\,dr\,d\omega$ with $F_\omega(r)=rf(r\omega)$ and $\lambda_\omega=2\pi T\phi(\omega)\ge2\pi T/B$. We have $F_\omega(0)=0$, $F_\omega'=f+r\,\omega\cdot\nabla f$ and $F_\omega''=2\omega\cdot\nabla f+r\,\omega^{\mathsf T}(D^2f)\,\omega$. Hence
+\[
+\int_{|\omega|=1}\int_0^\infty|F_\omega'|\,dr\,d\omega\le\int\frac{f(z)}{|z|}dz+\|\nabla f\|_1\le\frac Cs,
+\]
+\[
+\int_{|\omega|=1}\Bigl(|F'_\omega(0)|+\int_0^\infty|F_\omega''|\,dr\Bigr)d\omega\le2\pi\|f\|_\infty+2\int\frac{|\nabla f(z)|}{|z|}dz+\|D^2f\|_1\le\frac C{st}.
+\]
+One integration by parts bounds the integral by $C/(Ts)$, and two bound it by $C/(T^2st)$. With the trivial bound $1$ this proves the lemma in the three ranges $Ts\le1$, $Tt\le1<Ts$ and $Tt>1$.
+\end{proof}
+
+\section{Independent pairs of trees}\label{s:pairs}
+We use Hoeffding's inequality in the following form: if $W_i$ are independent centred complex random variables with $|W_i|\le\beta_i$, then
+\begin{equation}\label{e:hoeff}
+\Bigl\|\sum_iW_i\Bigr\|_p\le C\sqrt p\,\Bigl(\sum_i\beta_i^2\Bigr)^{1/2}\qquad(2\le p<\infty)
+\end{equation}
+with an absolute constant.
+
+\leavevmode\phantomsection\label{par:Z}Consider $N$ pairs $(\mu^{(l)},\nu^{(l)})$ of natural measures of random trees started from translated unit squares, all $2N$ trees independent. The measures $\mu^{(l)}$ have one common schedule, the $\nu^{(l)}$ another, and both satisfy \eqref{e:counts} with the same $d$ and $H$. Put
+\[
+Z_l(T)=\iint e^{-2\pi\ii T\phi(x-y)}\,d\mu^{(l)}(x)\,d\nu^{(l)}(y).
+\]
+
+\begin{lemma}\label{l:pairs}
+For $T\ge0$ and $2\le p<\infty$, uniformly in the translations and in the laws of the subsets,
+\[
+|\E Z_l(T)|\le C\,a(T)^2,\qquad \Bigl\|\sum_{l=1}^N(Z_l(T)-\E Z_l(T))\Bigr\|_p\le C\,p\,\sqrt N\,a(T)^d .
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{par:Delta}Replace each measure by its approximant at a finite level, which is uniform on the retained squares of that level. A tree of the first kind has $A_i$ retained squares at depth $i$. If $u$ is one of them and $m$ is the number of its retained children, the change of the approximant inside $u$ from depth $i$ to depth $i+1$ is $A_i^{-1}\Delta_u$ with
+\[
+\Delta_u=\sum_{c\text{ child of }u}\Bigl(\frac{\one\{c\text{ retained}\}}{m}-\frac14\Bigr)\lambda_c ,
+\]
+where $\lambda_c$ is normalized area on $c$. Conditionally on the tree up to depth $i$ the $\Delta_u$ are independent and centred, and the coefficients of $\Delta_u$ have absolute sum at most $2$. In particular $\E\mu^{(l)}$ is normalized area, and the bound for $\E Z_l$ is Lemma~\ref{l:squares} with $s=t=1$. Let $B_k$ be the number of squares at depth $k$ of a tree of the second kind.
+
+\leavevmode\phantomsection\label{par:X}Expand both approximants as initial area plus changes and fix depths $i,k\ge0$. Condition on the first trees up to depth $i$ and the second trees up to depth $k$. For $u$ and $v$ in the two trees of one pair let $X_{uv}=\iint e^{-2\pi\ii T\phi(x-y)}d\Delta_u(x)\,d\Delta_v(y)$. By Lemma~\ref{l:squares}, $|X_{uv}|\le D:=4C\,a(T2^{-i-1})\,a(T2^{-k-1})$, and $X_{uv}$ is centred in the choice at $u$ for a fixed choice at $v$, and conversely. Fix $u$ and one of the at most $16$ possible choices at $u$. The sum of $X_{uv}$ over the $B_k$ squares $v$ has $p$-norm at most $C\sqrt{pB_k}\,D$ by \eqref{e:hoeff}. So the maximum $D_u$ of its modulus over the choices at $u$ satisfies $\|D_u\|_p\le C\sqrt{pB_k}\,D$. Now fix all choices in the second trees. The row sums $\sum_vX_{uv}$ are independent and centred over the $NA_i$ squares $u$, and bounded by $D_u$. By \eqref{e:hoeff} and the triangle inequality in $L^{p/2}$,
+\[
+\Bigl\|\sum_{u,v}X_{uv}\Bigr\|_p\le C\sqrt p\,\Bigl(\sum_u\|D_u\|_p^2\Bigr)^{1/2}\le C\,p\,\sqrt{NA_iB_k}\,D .
+\]
+Multiplying by $A_i^{-1}B_k^{-1}$ and using \eqref{e:counts}, the contribution of the depths $i,k$ is at most $Cp\sqrt N\,w_iw_k$ with $w_i=2^{-di/2}a(T2^{-i-1})$. A change at depth $i$ in one family against the initial area in the other contributes, by a single use of \eqref{e:hoeff}, at most $C\sqrt{pN}\,w_iw_{-1}$ with $w_{-1}=a(T)$. Initial area against initial area is the expectation.
+
+\leavevmode\phantomsection\label{par:weights}It remains to sum the weights. For $T\ge1$,
+\[
+\sum_{i\ge0}w_i\le\frac2T\sum_{2^i\le T}2^{(1-d/2)i}+\sum_{2^i>T}2^{-di/2}\le C\,T^{-d/2},
+\]
+where the first sum uses $d<2$ and the second $d>0$; and $w_{-1}\le T^{-d/2}$. For $T<1$ the sum is bounded. So $\sum_{i\ge-1}w_i\le C\,a(T)^{d/2}$, and the triangle inequality over $i$ and $k$ gives the claim for the approximants. The kernel is bounded and continuous and the approximants converge weakly, so the bounds pass to the limit.
+\end{proof}
+
+\section{Upper bounds}\label{s:upper}
+\begin{proof}[Proof of \eqref{e:moment}]
+By conjugation and $|\widehat{\rr}|\le1$ we may take $\xi=T\ge1$. Two independent paths in one tree agree up to level $j$ with probability $1/M_j\to0$, so almost surely they have a last common square $U$ (Figure~\ref{f:split}). \leavevmode\phantomsection\label{par:R}Let $R_j$ be the part of $\widehat{\rr}(T)$ coming from pairs whose last common square has level $j$. Number the retained children of each square by position. Then
+\begin{equation}\label{e:Rj}
+R_j=\frac1{M_j^2m_j^2}\sum_{\substack{1\le r,s\le m_j\\r\ne s}}\ \sum_UZ_{U,r,s}(T_j),\qquad T_j=T2^{-j-1},
+\end{equation}
+where $U$ runs over the retained squares of level $j$ and $Z_{U,r,s}$ is the integral of Lemma~\ref{l:pairs} for the subtrees at the $r$th and $s$th children of $U$, dilated to unit size; homogeneity of $\phi$ turns the frequency into $T_j$. Condition on the tree up to level $j+1$. For fixed $r\ne s$ the subtrees form $M_j$ pairs of independent trees, and Lemma~\ref{l:pairs} gives
+\begin{equation}\label{e:depth}
+\|R_j\|_p\le\frac{C\,a(T_j)^2}{M_j}+\frac{Cp\,a(T_j)^d}{M_j^{3/2}}\le C\,2^{-dj}a(T_j)^2+Cp\,2^{-3dj/2}a(T_j)^d .
+\end{equation}
+For $2^j\le T$ the first terms sum to at most $CT^{-2}\sum_{2^j\le T}2^{(2-d)j}\le CT^{-d}$, and for $2^j>T$ to at most $C\sum_{2^j>T}2^{-dj}\le CT^{-d}$. Since $a(T_j)\le2^{j+1}/T$ the second terms sum to at most $CpT^{-d}\sum_j2^{-dj/2}\le CpT^{-d}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.9\linewidth]{fig_split.pdf}
+\caption{Left: two points and their last common square. Right: the two terms of \eqref{e:depth}, without constants, multiplied by $T^{d}$, for $d=1$ and $T=2^{9}$. The means are largest at the depth where squares have side about $1/T$. The fluctuations come from the first few depths.}\label{f:split}
+\end{figure}
+
+\begin{proof}[Proof of \eqref{e:uniform}]
+Let $L=2^n$ with $n\ge1$. Take a net of mesh $L^{-4}$ in $[L,2L]$ with at most $2L^5$ points and one of mesh $L^{-4}$ in $\mathcal G$ with at most $QL^{4A}$ members. Let $p=D(n+1)$ with $D=2+(5+4A)\log2$. By \eqref{e:moment} and Markov's inequality each of the at most $2QL^{5+4A}$ pairs $(\xi,\phi)$ of the net satisfies $\P(|\widehat{\rr}(\xi)|>eCpL^{-d})\le e^{-p}$, and $2QL^{5+4A}e^{-D(n+1)}$ is summable in $n$. So almost surely $|\widehat{\rr}(\xi)|\le eCD(n+1)L^{-d}$ on the nets for all large $n$. If $|\xi-\xi'|\le L^{-4}$ and $\dist(\phi,\phi')\le L^{-4}$ with $\xi,\xi'\in[L,2L]$, then by \eqref{e:gauge}
+\[
+|\widehat{\rr}(\xi)-\widehat{\rho_{\phi'}}(\xi')|\le2\pi\sqrt2\,(b^{-1}+2)\,L^{-3},
+\]
+which is at most a constant times $L^{-d}$ because $d<2$. This proves \eqref{e:uniform} for all large $|\xi|$, and the remaining $\xi$ only change the constant.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:threshold}]
+By \eqref{e:moment} with $p=2$ the expectation of the integral is at most a constant times $\int_0^\infty(1+t)^{-1}\log^{-\alpha}(2+t)\,dt$, which is finite for $\alpha>1$. Apply this to $\alpha=1+1/k$ for all integers $k\ge1$. For $\alpha\le1$ apply Theorem~\ref{t:lower} with $I=(1,2)$, $q=2$ and $L=2^k$. It gives $\int_{2^k}^{2^{k+1}}|\widehat{\rr}|^2d\xi\ge a2^{k(1-2d)}$, so for $0\le\alpha\le1$ the band $[2^k,2^{k+1}]$ contributes at least $c(1+k)^{-\alpha}$ to the integral, and the sum over $k$ diverges. For $\alpha<0$ the integrand is larger than for $\alpha=0$, up to a constant. The last statement follows from divergence at $\alpha=0$.
+\end{proof}
+
+Figure~\ref{f:means} compares the averages with the bounds for forty sampled trees.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.9\linewidth]{fig_means.pdf}
+\caption{Averages of $|\widehat{\rr}|$ over the integers in $[L,2L]$, multiplied by $L^d$ in the form $|\xi|^d|\widehat{\rr}(\xi)|$, for $40$ sampled trees with $m_j=2$ and ten levels ($d=1$). Circles: median root mean square; the grey band runs from the smallest to the largest value. Squares: median geometric mean.}\label{f:means}
+\end{figure}
+
+\section{The logarithm is needed for the maximum norm}\label{s:log}
+In this section $\phi=\phi_\infty$ and all retained subsets are uniform among the subsets of their size. The upper bound in Theorem~\ref{t:log} is \eqref{e:uniform} for a single gauge. If \eqref{e:moment} held with $p^\theta$ in place of $p$, the same proof would give $\log^\theta$ in \eqref{e:uniform}, against the lower bound. We prove the lower bound.
+
+\subsection{Two blocks}\label{s:blocks}
+\leavevmode\phantomsection\label{par:FJ}Let $\mathcal F_J$ be the $\sigma$-field generated by the tree up to level $J$. Let $\Omega_J$ be the event that there are retained squares $Q,Q'$ of level $J$ and a coordinate $e\in\{1,2\}$, with other coordinate $e'$, such that $x_e-y_e$ has a constant sign and $|x_{e'}-y_{e'}|\le|x_e-y_e|$ for all $x\in Q$, $y\in Q'$.
+
+\begin{lemma}\label{l:blocks}
+The events $\Omega_J$ increase with $J$, and $\P(\bigcup_J\Omega_J)=1$.
+\end{lemma}
+\begin{proof}
+They increase because every retained square has a retained child. By \eqref{e:counts} there are infinitely many levels $j$ with $m_j\ge2$. Take a retained square $U$ of such a level. With probability at least $1/6$ its two lower children are retained. Given this, the lower left child of the lower left child and the lower right child of the lower right child are both retained with probability at least $1/16$. In units of the side of $U$, these two squares are $[0,\frac14]\times[0,\frac14]$ and $[\frac34,1]\times[0,\frac14]$, and the condition in $\Omega_{j+2}$ holds with $e=1$ (Figure~\ref{f:cone}). Choosing levels $j$ that are at least two apart and for each of them the first retained square $U$ in a fixed order, we get infinitely many trials whose conditional success probabilities given the past are at least $1/96$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.8\linewidth]{fig_cone.pdf}
+\caption{Left: two blocks $Q$ and $Q'$. Right: their differences lie in the region where $\phi_\infty(z)=|z_1|$ (light grey), so that the pair of blocks contributes a product of two one-dimensional transforms.}\label{f:cone}
+\end{figure}
+
+\leavevmode\phantomsection\label{par:nu}Fix $J$, work on $\Omega_J$ and choose $Q,Q',e$ measurably with respect to $\mathcal F_J$. By symmetry we may take $e=1$ and $x_1>y_1$. Let $\nu$ and $\nu'$ be the natural probability measures of the subtrees at $Q$ and $Q'$, so that $\mu=M_J^{-1}(\nu+\nu'+\cdots)$. Given $\mathcal F_J$ they are independent of each other and of the subtrees at the other squares of level $J$. Let $\tilde\nu,\tilde\nu'$ be independent copies of them, given $\mathcal F_J$ and the other subtrees. Write $\Phi(\nu,\nu';\xi)$ for $\widehat{\rho_{\phi_\infty}}(\xi)$ as a function of the two subtrees, the others being held fixed. \leavevmode\phantomsection\label{par:A}Put
+\[
+A(\xi)=\int e^{-2\pi\ii\xi x_1}\,d(\nu-\tilde\nu)(x),\qquad A'(\xi)=\int e^{-2\pi\ii\xi y_1}\,d(\nu'-\tilde\nu')(y).
+\]
+
+\begin{lemma}\label{l:second}
+For every $\xi$,
+\[
+\Phi(\nu,\nu';\xi)-\Phi(\tilde\nu,\nu';\xi)-\Phi(\nu,\tilde\nu';\xi)+\Phi(\tilde\nu,\tilde\nu';\xi)=\frac{2}{M_J^2}\,A(\xi)\,\overline{A'(\xi)} .
+\]
+\end{lemma}
+\begin{proof}
+Expand $\widehat{\rho_{\phi_\infty}}(\xi)$ as a sum over ordered pairs of squares of level $J$. Only the pairs $(Q,Q')$ and $(Q',Q)$ depend on both subtrees and survive the second difference. For $x\in Q$ and $y\in Q'$ we have $\phi_\infty(x-y)=\phi_\infty(y-x)=x_1-y_1$, so each of the two pairs contributes $M_J^{-2}A(\xi)\overline{A'(\xi)}$.
+\end{proof}
+
+\subsection{Gaussian behaviour along a sparse sequence}\label{s:gauss}
+\leavevmode\phantomsection\label{par:freq}Let $L=2^n$ with $n>J$, let $\kappa=d/16$, $K=\lfloor L^\kappa\rfloor$ and
+\[
+\xi_k=L+k\sqrt L,\qquad k=1,\dots,K .
+\]
+As $\kappa<1/4$, all $\xi_k$ lie in $[L,\frac54L]$ and $2K\sqrt L\le L/2$ once $n$ is large. Constants in this subsection may depend on $J$ as well as on $d$ and $H$.
+
+\begin{lemma}\label{l:gauss}
+Work on $\Omega_J$, and let $\mathcal G$ be the $\sigma$-field generated by $\mathcal F_J$, $\tilde\nu$ and the subtree of $\nu$ down to level $n$. There are $\mathcal G$-measurable $h_1,\dots,h_K$ and, on an extended probability space, complex random variables $g_1,\dots,g_K$ with the following properties. Given $\mathcal G$, the $g_k$ are independent centred Gaussians, invariant in law under rotations, with $v_1\le\E[|g_k|^2\,|\,\mathcal G]\le v_2$. Moreover
+\[
+\P\Bigl(\max_{k\le K}\bigl|L^{d/2}A(\xi_k)-h_k-g_k\bigr|>4\ \Big|\ \mathcal F_J\Bigr)\longrightarrow0\qquad(n\to\infty).
+\]
+Here $0<v_1\le v_2$ do not depend on $n$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{par:NU}Let $N=M_n/M_J$ be the number of retained squares $U$ of level $n$ in $Q$; it is comparable to $L^d$. Let $c_U\in2^{-n}\mathbb Z$ be the left end of the first coordinate of $U$, let $\mu_U$ be the measure of the subtree at $U$ dilated to the unit square, and put $w_U(s)=\int e^{-2\pi\ii sx_1}d\mu_U(x)$ and $s_k=\xi_k/L\in[1,\frac54]$. Then
+\[
+\int e^{-2\pi\ii\xi_kx_1}d\nu(x)=\frac1N\sum_Ue^{-2\pi\ii\xi_kc_U}\,w_U(s_k).
+\]
+Given $\mathcal G$, the $w_U$ are independent with a common law, that of the transform of a tree started at level $n$. Let $h_k$ be the conditional expectation of $L^{d/2}A(\xi_k)$ given $\mathcal G$, and
+\[
+S_k=L^{d/2}A(\xi_k)-h_k=\frac{L^{d/2}}N\sum_Ue^{-2\pi\ii\xi_kc_U}\bigl(w_U(s_k)-\E w_U(s_k)\bigr).
+\]
+
+\emph{Variances.} \leavevmode\phantomsection\label{par:V}Let $V(s)=\Var w_U(s)$. We claim that $V(s)\ge v_0>0$ for $1\le s\le\frac54$, with $v_0$ depending only on $d$ and $H$. Let $i\ge0$ be the first index with $m_{n+i}<4$. By \eqref{e:counts}, $4^i\le H2^{di}$, which bounds $i$ by some $i_0(d,H)$. In the tree started at level $n$ all $4^i$ squares of depth $i$ are retained. The changes of the approximants at different depths are orthogonal, so $V(s)$ is at least the variance of the change at depth $i$, and this is $4^{-2i}\sum_u\Var\int e^{-2\pi\ii sx_1}d\Delta_u$ with $\Delta_u$ as in Section~\ref{s:pairs}. \leavevmode\phantomsection\label{par:pu}If a proportion $p_u$ of the retained children of $u$ lies in the left half of $u$ and $\theta=s2^{-i-1}$, then
+\[
+\Bigl|\int e^{-2\pi\ii sx_1}\,d\Delta_u\Bigr|=\Bigl|p_u-\frac12\Bigr|\cdot\bigl|1-e^{-2\pi\ii\theta}\bigr|\cdot\frac{|\sin\pi\theta|}{\pi\theta},
+\]
+because the two halves of $u$ have width $2^{-i-1}$. For $s\in[1,\frac54]$ we have $2^{-i_0-1}\le\theta\le\frac58$, where the last two factors are bounded below. For a uniform subset of size $1$, $2$ or $3$ the variance of $p_u$ is $\frac14$, $\frac1{12}$ or $\frac1{36}$. This proves the claim. Hence $\sigma_k^2:=\E[|S_k|^2|\mathcal G]=L^dN^{-1}V(s_k)$ lies between two positive constants $v_1$ and $v_2$.
+
+\emph{Covariances.} \leavevmode\phantomsection\label{par:Peta}Let $P(\eta)=N^{-1}\sum_Ue^{-2\pi\ii\eta c_U}$. As $|w_U|\le1$,
+\[
+\bigl|\E[S_k\overline{S_l}\,|\,\mathcal G]\bigr|\le C\,|P(\xi_k-\xi_l)|,\qquad \bigl|\E[S_kS_l\,|\,\mathcal G]\bigr|\le C\,|P(\xi_k+\xi_l)|=C\,|P((k+l)\sqrt L)| ,
+\]
+where the last equality holds because $2Lc_U$ is an integer. All the arguments that occur, for $k\ne l$ in the first case and for all $k,l$ in the second, have modulus between $\sqrt L$ and $L/2$. For such $\eta$ we claim that
+\begin{equation}\label{e:P}
+\E\bigl[|P(\eta)|^2\,|\,\mathcal F_J\bigr]\le C\,|\eta|^{-d}.
+\end{equation}
+The first coordinate of the approximant of $\nu$ at level $n$ has transform $P(\eta)\int_0^1e^{-2\pi\ii\eta x/L}dx$, and the last factor has modulus at least $2/\pi$ since $|\eta|\le L/2$. The approximant is normalized area on $Q$ plus changes at the levels $i=J,\dots,n-1$, which are orthogonal. Area contributes at most $(2^J/|\eta|)^2\le C|\eta|^{-d}$ to the second moment. The change at level $i$ is a sum of $M_i/M_J$ conditionally independent centred terms with weight $M_J/M_i$, each bounded by $2a(\eta2^{-i-1})$, and contributes at most $C2^{-di}a(\eta2^{-i-1})^2$. As $0<d<2$, the sum over $i$ is at most $C|\eta|^{-d}$.
+
+\leavevmode\phantomsection\label{par:cov}Let $\Sigma$ be the conditional covariance matrix of the vector $S=(\re S_k,\im S_k)_{k\le K}\in\R^{2K}$ and let $\Lambda$ be the diagonal matrix with entries $\sigma_k^2/2$, each twice. The entries of $\Sigma-\Lambda$ are combinations of the covariances just bounded, so the Hilbert--Schmidt norm satisfies
+\[
+\E\bigl[\|\Sigma-\Lambda\|_{\mathrm{HS}}^2\,|\,\mathcal F_J\bigr]\le C\,K^2L^{-d/2}\le C\,L^{2\kappa-d/2}\longrightarrow0 .
+\]
+
+\emph{Coupling.} Given $\mathcal G$, $S$ is a sum of $N$ independent centred vectors of length at most $2\sqrt{K}\,L^{d/2}/N$, so the sum $\beta$ of their third absolute moments is at most $CK^{3/2}L^{-d/2}$. Yurinskii's theorem \cite{Yurinskii}, in the form of \cite[Section~10.4]{Pollard}, says that for a sum $S$ of independent centred vectors in $\R^m$ and every $\delta>0$ there is a centred Gaussian vector $G$ with the covariance of $S$ and
+\[
+\P(|S-G|>3\delta)\le C\,\mathfrak b\Bigl(1+\frac{|\log\mathfrak b|}m\Bigr),\qquad \mathfrak b=\beta m\delta^{-3}.
+\]
+With $m=2K$ and $\delta=1$ we have $\mathfrak b\le CK^{5/2}L^{-d/2}\to0$. Finally write $G=\Sigma^{1/2}g^0$ with $g^0$ standard Gaussian, on a further extension if necessary, and let $g=\Lambda^{1/2}g^0$, which corresponds to complex variables $g_k$ as in the statement. Since $\Lambda\ge v_1/2$, we have $\|\Sigma^{1/2}-\Lambda^{1/2}\|_{\mathrm{HS}}\le(v_1/2)^{-1/2}\|\Sigma-\Lambda\|_{\mathrm{HS}}$; to see this, write $\Sigma-\Lambda=\Sigma^{1/2}X+X\Lambda^{1/2}$ with $X=\Sigma^{1/2}-\Lambda^{1/2}$ and compute in eigenbases of $\Sigma$ and $\Lambda$. So $\E[|G-g|^2\,|\,\mathcal G]\to0$ in probability, and $|S-g|\le4$ with probability tending to one.
+\end{proof}
+
+\subsection{Conclusion}\label{s:concl}
+\begin{proof}[Proof of Theorem~\ref{t:log}]
+Fix $J$ and work conditionally on $\mathcal F_J$, on $\Omega_J$. Apply Lemma~\ref{l:gauss} to $A$ and, independently, to $A'$, with $g_k',h_k'$ in the second case. For a rotation invariant centred complex Gaussian $g$ of variance $\sigma^2$, a constant $h$ and $u>0$, the variable $|g+h|$ is at least $|h|$ plus the component of $g$ in the direction of $h$, so
+\[
+\P(|g+h|\ge u)\ge\P(\re g\ge u)\ge\frac{c\,e^{-u^2/\sigma^2}}{1+u/\sigma}.
+\]
+\leavevmode\phantomsection\label{par:un}Let $u=(\frac{\kappa v_1}{4}\log L)^{1/2}$. Then for each $k$, given the two $\sigma$-fields $\mathcal G$ and $\mathcal G'$, the event that $|g_k+h_k|\ge u$ and $|g'_k+h'_k|\ge u$ has probability at least $cL^{-\kappa/2}/\log L$. These events are independent over the $K=\lfloor L^\kappa\rfloor$ values of $k$, so one of them occurs with probability tending to one. By Lemma~\ref{l:gauss}, with probability tending to one there is $k\le K$ with
+\[
+|A(\xi_k)|\,|A'(\xi_k)|\ge(u-4)^2L^{-d}\ge c_1L^{-d}\log L .
+\]
+By Lemma~\ref{l:second}, at this $\xi_k\in[L,2L]$ at least one of the four values of $|\Phi|$ is at least $\frac12M_J^{-2}c_1L^{-d}\log L$. The four configurations have the same conditional law, that of the original one. \leavevmode\phantomsection\label{par:EL}So with $c_J=\frac12M_J^{-2}c_1$ the events
+\[
+\mathcal E_n=\Bigl\{\sup_{2^n\le\xi\le2^{n+1}}|\widehat{\rho_{\phi_\infty}}(\xi)|\ge c_J\,2^{-dn}\log 2^n\Bigr\}
+\]
+satisfy $\liminf_n\P(\mathcal E_n|\mathcal F_J)\ge\frac14$ on $\Omega_J$. \leavevmode\phantomsection\label{par:Einf}Let $\mathcal E$ be the event that the upper limit in the theorem is positive. If infinitely many $\mathcal E_n$ occur then $\mathcal E$ occurs, so $\P(\mathcal E|\mathcal F_J)\ge\frac14$ on $\Omega_J$. This holds for every $J$. By L\'evy's zero--one law $\P(\mathcal E|\mathcal F_J)\to\one_{\mathcal E}$ almost surely as $J\to\infty$, so $\one_{\mathcal E}\ge\frac14$ almost surely on $\bigcup_J\Omega_J$, which has probability one by Lemma~\ref{l:blocks}. Hence $\P(\mathcal E)=1$.
+\end{proof}
+
+Figure~\ref{f:one} shows one realization, and Figure~\ref{f:max} the average over realizations of the largest value in a dyadic band. The range of frequencies is too short to distinguish powers of a logarithm, and the figures are illustrations only.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.9\linewidth]{fig_one.pdf}
+\caption{The function $|\xi|\,|\widehat{\rr}(\xi)|$ at integers $\xi$, for the maximum norm and for the Euclidean norm, for one tree with $m_j=2$ and ten levels ($d=1$).}\label{f:one}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.6\linewidth]{fig_max.pdf}
+\caption{Mean over $40$ trees with $m_j=2$ of the largest value of $|\xi|\,|\widehat{\rr}(\xi)|$ over integers in $[2^n,2^{n+1}]$. The bars are two standard errors.}\label{f:max}
+\end{figure}
+
+\section{Questions}\label{s:questions}
+\begin{enumerate}
+\item What is the order of $\limsup|\xi|^d|\widehat{\rr}(\xi)|$, on a logarithmic scale, for the Euclidean norm? The factor $p$ in \eqref{e:moment} comes from a double sum over two independent trees. For $\phi_\infty$ part of the kernel $e^{-2\pi\ii\xi\phi(x-y)}$ is a product of a function of $x$ and a function of $y$, and the double sum behaves like a product of two Gaussians. When the boundary of $K$ is smooth with positive curvature no such factorization occurs. Does \eqref{e:uniform} then hold with $\sqrt{\log(2+|\xi|)}$?
+\item Theorem~\ref{t:upper} controls families of gauges with polynomial covering numbers. Is \eqref{e:uniform} true, perhaps with a larger power of the logarithm, simultaneously for all admissible gauges? The covering numbers of that family grow faster than any power, so the net argument in Section~\ref{s:upper} fails.
+\item In $\R^k$ with $k\ge3$ the law of a distance still gives $[0,h]$ mass of order $h^d$, and Proposition~\ref{p:halfline} applies. The sums over depths in Sections~\ref{s:pairs} and~\ref{s:upper} converge as stated because $d<2$, and Lemma~\ref{l:squares} gives decay of order two only, for gauges with no regularity. What is the decay for $2\le d<k$, and does it depend on the regularity of $K$?
+\item Theorem~\ref{t:log} uses uniform subsets only to bound $\Var p_u$ from below. If the retained pair is always one of the two diagonals, the coordinate marginals of $\mu$ are Lebesgue measure and the two one-dimensional transforms of Section~\ref{s:blocks} are not random. Which laws of the subsets give a logarithm for $\phi_\infty$?
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source and PDF of this paper and the program that draws the figures are at \url{https://github.com/yspennstate/distances-in-random-cantor-sets}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. The work was divided into separate tasks. OpenAI Codex agents proposed the model and the moment bound, and proved Theorem~\ref{t:upper}, Corollary~\ref{c:threshold} and the case $q\ge1$ of Proposition~\ref{p:halfline}; other Codex agents re-derived these proofs and looked for counterexamples. A Claude Opus 5.6 (Anthropic) agent checked these proofs, combined them, gave the proof of Proposition~\ref{p:halfline} by harmonic measure, proved Theorem~\ref{t:log}, searched the literature, wrote the program for the figures and wrote the paper. A Claude Sonnet 5.5 (Anthropic) agent edited the rows and the links of the table of notation at the end of the paper.
+
+The random measures are those studied by Shmerkin and Suomala \cite{SSmem,SSC}, and the proof of Theorem~\ref{t:log} uses the coupling theorem of Yurinskii \cite{Yurinskii}. The program for the figures is in Python with NumPy; no computer calculation and no proof assistant is used in the proofs. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BIY} \raggedright W.~Burstein, A.~Iosevich and A.~Yavicoli, \emph{Falconer's conjecture through descent and chaining}, preprint, 2026. \url{https://arxiv.org/abs/2611.14867}
+\bibitem{EKV} \raggedright T.~Erd\'elyi, K.~Khodjasteh and L.~Viola, \emph{The size of exponential sums on intervals of the real line}, Constr. Approx. \textbf{35} (2012), 123--136. \url{https://doi.org/10.1007/s00365-011-9135-x}, \url{https://arxiv.org/abs/1006.4323}
+\bibitem{Pollard} \raggedright D.~Pollard, \emph{A User's Guide to Measure Theoretic Probability}, Cambridge University Press, 2002. \url{https://doi.org/10.1017/CBO9780511811555}
+\bibitem{RS} \raggedright M.~Rams and K.~Simon, \emph{The dimension of projections of fractal percolations}, J. Stat. Phys. \textbf{154} (2014), 633--655. \url{https://doi.org/10.1007/s10955-013-0886-6}, \url{https://arxiv.org/abs/1306.3841}
+\bibitem{SSC} \raggedright P.~Shmerkin and V.~Suomala, \emph{A class of random Cantor measures, with applications}, in: Recent Developments in Fractals and Related Fields, Birkh\"auser, 2017, 233--260. \url{https://doi.org/10.1007/978-3-319-57805-7_11}, \url{https://arxiv.org/abs/1603.08156}
+\bibitem{SSmem} \raggedright P.~Shmerkin and V.~Suomala, \emph{Spatially independent martingales, intersections, and applications}, Mem. Amer. Math. Soc. \textbf{251} (2018), no.~1195. \url{https://arxiv.org/abs/1409.6707}
+\bibitem{SSP} \raggedright P.~Shmerkin and V.~Suomala, \emph{Patterns in random fractals}, Amer. J. Math. \textbf{142} (2020), 683--749. \url{https://arxiv.org/abs/1703.09553}
+\bibitem{Yurinskii} \raggedright V.~V.~Yurinskii, \emph{On the error of the Gaussian approximation for convolutions}, Theory Probab. Appl. \textbf{22} (1978), 236--247. \url{https://doi.org/10.1137/1122030}
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\input{notation.tex}
+\end{document}

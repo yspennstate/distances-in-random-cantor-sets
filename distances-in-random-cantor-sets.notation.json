@@ -1,0 +1,581 @@
+{
+  "labels": {
+    "c:threshold": [
+      "1.3",
+      "3",
+      "theorem.1.3"
+    ],
+    "e:F": [
+      "3.1",
+      "4",
+      "equation.3.1"
+    ],
+    "e:Fup": [
+      "3.2",
+      "4",
+      "equation.3.2"
+    ],
+    "e:Rj": [
+      "6.1",
+      "7",
+      "equation.6.1"
+    ],
+    "e:counts": [
+      "1.1",
+      "1",
+      "equation.1.1"
+    ],
+    "e:hoeff": [
+      "5.1",
+      "6",
+      "equation.5.1"
+    ],
+    "l:gauss": [
+      "7.3",
+      "10",
+      "theorem.7.3"
+    ],
+    "l:mass": [
+      "2.1",
+      "4",
+      "theorem.2.1"
+    ],
+    "l:squares": [
+      "4.1",
+      "6",
+      "theorem.4.1"
+    ],
+    "par:A": [
+      "7.1",
+      "10",
+      "section*.22"
+    ],
+    "par:Delta": [
+      "5",
+      "7",
+      "section*.16"
+    ],
+    "par:FJ": [
+      "7.1",
+      "9",
+      "section*.20"
+    ],
+    "par:NU": [
+      "7.2",
+      "10",
+      "section*.24"
+    ],
+    "par:Omega": [
+      "3",
+      "5",
+      "section*.8"
+    ],
+    "par:Peta": [
+      "7.2",
+      "11",
+      "section*.27"
+    ],
+    "par:V": [
+      "7.2",
+      "11",
+      "section*.25"
+    ],
+    "par:X": [
+      "5",
+      "7",
+      "section*.17"
+    ],
+    "par:Z": [
+      "5",
+      "6",
+      "section*.15"
+    ],
+    "par:a": [
+      "4",
+      "6",
+      "section*.12"
+    ],
+    "par:cov": [
+      "7.2",
+      "11",
+      "section*.28"
+    ],
+    "par:f": [
+      "4",
+      "6",
+      "section*.13"
+    ],
+    "par:family": [
+      "1.1",
+      "2",
+      "section*.5"
+    ],
+    "par:freq": [
+      "7.2",
+      "10",
+      "section*.23"
+    ],
+    "par:gauge": [
+      "1.1",
+      "2",
+      "section*.3"
+    ],
+    "par:model": [
+      "1.1",
+      "1",
+      "section*.1"
+    ],
+    "par:mu": [
+      "1.1",
+      "2",
+      "section*.2"
+    ],
+    "par:nu": [
+      "7.1",
+      "9",
+      "section*.21"
+    ],
+    "par:omega": [
+      "3",
+      "5",
+      "section*.9"
+    ],
+    "par:polar": [
+      "4",
+      "6",
+      "section*.14"
+    ],
+    "par:pu": [
+      "7.2",
+      "11",
+      "section*.26"
+    ],
+    "par:re": [
+      "3",
+      "5",
+      "section*.10"
+    ],
+    "par:rho": [
+      "1.1",
+      "2",
+      "section*.4"
+    ],
+    "par:un": [
+      "7.3",
+      "12",
+      "section*.29"
+    ],
+    "s:blocks": [
+      "7.1",
+      "9",
+      "subsection.7.1"
+    ],
+    "s:concl": [
+      "7.3",
+      "12",
+      "subsection.7.3"
+    ],
+    "s:gauss": [
+      "7.2",
+      "10",
+      "subsection.7.2"
+    ],
+    "s:halfline": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "s:mass": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "s:model": [
+      "1.1",
+      "1",
+      "subsection.1.1"
+    ],
+    "s:pairs": [
+      "5",
+      "6",
+      "section.5"
+    ],
+    "s:results": [
+      "1.2",
+      "2",
+      "subsection.1.2"
+    ],
+    "s:squares": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "s:upper": [
+      "6",
+      "7",
+      "section.6"
+    ],
+    "t:lower": [
+      "1.2",
+      "2",
+      "theorem.1.2"
+    ],
+    "t:upper": [
+      "1.1",
+      "2",
+      "theorem.1.1"
+    ]
+  },
+  "pdf": "9194e1859b92f7ddfa371d61b61bc0f811ecbd1e8ba093fbda69a809fe161156",
+  "review": {
+    "items": {
+      "64:J@s:blocks": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "64:J@s:concl": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "64:g@s:gauss": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "64:i@s:gauss": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "66:\\rho_\\phi": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 6
+      },
+      "70:A_i^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:C": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:C_1": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:C_2": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:D^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:F_\\omega'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:F_\\omega''": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:H^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^\\kappa": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^d": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^{-4}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^{-d/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^{-d}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^{-qd}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^{5+4A}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^{d/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:M_J": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 2
+      },
+      "70:M_J^{-2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:M_i": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 2
+      },
+      "70:N^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:R": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:S_l": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 33
+      },
+      "70:T^{-d/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:T^{-d}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:U": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:W": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\Lambda^{1/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\R": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\R^k": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\R^m": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\R^{2K}": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\Sigma^{1/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\epsilon": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\epsilon^{-A}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\ii": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbP": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 3
+      },
+      "70:\\mathbbZ": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathrm{HS}": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\one": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\one_\\mathcalE": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\psi": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\rho_{\\phi_\\infty}": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 6
+      },
+      "70:\\varepsilon": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\widehat\\rr": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 6
+      },
+      "70:\\widehat{\\rho_\\phi}": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 6
+      },
+      "70:\\xi'": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 6
+      },
+      "70:\\xi_l": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 30
+      },
+      "70:c": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:e^{-2\\pi\\iiT\\phi(x-y)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-2\\pi\\ii\\xi\\phi(x-y)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-2\\pi\\ii\\xi_kc_U}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-2\\pi\\iisx_1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-2\\pi}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:h": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:h^d": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 30
+      },
+      "70:l": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:p^\\theta": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:r^d": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:s^{-2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:target-row-11@l:mass": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 11
+      },
+      "70:target-row-12@e:F": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 12
+      },
+      "70:target-row-14@par:omega": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 14
+      },
+      "70:target-row-15@par:re": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 15
+      },
+      "70:target-row-2@e:counts": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 2
+      },
+      "70:target-row-33@par:V": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 33
+      },
+      "70:target-row-37@par:cov": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 37
+      },
+      "70:target-row-38@par:un": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 38
+      },
+      "70:target-row-5@par:gauge": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 5
+      },
+      "70:target-row-8@par:family": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 8
+      },
+      "70:v": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:w_{-1}": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 25
+      },
+      "70:x_1": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:x_e": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:y": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:y_1": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:y_e": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:y_{e'}": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:z": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      }
+    },
+    "source": "3167953c88847895ce01c4d2ed3612d83fe6a8695d7f8edd73f22639c8d526c1"
+  },
+  "source": "3167953c88847895ce01c4d2ed3612d83fe6a8695d7f8edd73f22639c8d526c1",
+  "version": "1.0"
+}
